@@ -8,6 +8,11 @@ body {
     overflow-x: hidden;
 }
 
+/* prevent background scroll when modal/mobile menu is open */
+.no-scroll {
+    overflow: hidden !important;
+}
+
 .modern-nav-link {
     position: relative;
     padding: 0.625rem 1rem;
@@ -149,6 +154,13 @@ body {
 
 .hero-bg {
     animation: ken-burns 25s ease-in-out infinite alternate;
+}
+
+/* Reduce heavy animations on small screens for smoother mobile loading */
+@media (max-width: 640px) {
+    .hero-bg {
+        animation: none;
+    }
 }
 
 @keyframes ken-burns {
@@ -355,6 +367,98 @@ body {
     h1, h2, h3 {
         word-wrap: break-word;
         overflow-wrap: break-word;
+    }
+
+    /* Reduce hero heading sizes slightly on very small phones */
+    #home h1 {
+        font-size: 1.6rem;
+        line-height: 1.1;
+    }
+}
+
+/* Make the Donate section more compact on small devices so it doesn't become too long */
+@media (max-width: 768px) {
+    /* Reduce vertical padding for the donate section */
+    #donate {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    /* Shrink the QR wrapper so it doesn't dominate the page */
+    #donate .qr-code-wrapper {
+        width: 140px;
+        height: 140px;
+        padding: 0.5rem;
+    }
+
+    /* Smaller headings and text in donate panels */
+    #donate h3 {
+        font-size: 1rem;
+    }
+    #donate p, #donate .text-white\/90, #donate .text-white\/95 {
+        font-size: 0.95rem;
+    }
+
+    /* Cap the height of the left/right donate panels and allow internal scrolling */
+    #qr-scanner-section,
+    #donate .grid > .fade-in-section:nth-child(2) {
+        max-height: calc(100vh - 10rem);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 0.25rem; /* avoid content touching edge when scrollbar appears */
+    }
+
+    /* Make donation amount buttons more compact */
+    .donation-amount-btn {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    /* Reduce gaps inside the donate panel */
+    #donate .grid {
+        gap: 0.75rem;
+    }
+}
+
+/* Make the scanner card compact and centered on larger screens too */
+/* Make the QR/scanner fill the card area */
+#qr-scanner-section > div {
+    /* container for QR and bank details */
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.75rem; /* compact padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Make the qr wrapper fill the available card area */
+.qr-code-wrapper {
+    width: 100%;
+    height: 340px; /* desktop/tablet default */
+    padding: 0; /* remove internal padding so image can fill */
+    display: block;
+}
+
+.qr-code-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .qr-code-wrapper {
+        height: 260px; /* smaller on mobile */
+    }
+}
+
+@media (min-width: 1200px) {
+    .qr-code-wrapper {
+        height: 420px; /* larger on wide screens */
     }
 }
 
@@ -644,9 +748,14 @@ nav img {
     }
 }
 
+/* Utility when body scroll is locked (mobile menu/modals) */
+.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+}
+
 /* Better image loading */
 img {
-    loading: lazy;
     object-fit: cover;
 }
 

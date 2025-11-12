@@ -59,7 +59,7 @@
                         <p class="text-[9px] sm:text-[10px] md:text-xs font-semibold bg-gradient-to-r from-warm-orange to-coral bg-clip-text text-transparent hidden sm:block truncate">Making a Difference</p>
                     </div>
                 </div>
-                <div class="hidden lg:flex items-center gap-2">
+                <div class="hidden md:flex items-center gap-2">
                     <a href="#home" class="modern-nav-link">Home</a>
                     <a href="#about" class="modern-nav-link">About</a>
                     <a href="#causes" class="modern-nav-link">Causes</a>
@@ -75,8 +75,9 @@
                             <span>Donate</span>
                         </span>
                     </a>
+
                 </div>
-                <button id="mobile-menu-btn" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors">
+                <button id="mobile-menu-btn" class="md:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors" aria-label="Toggle menu" aria-expanded="false">
                     <div class="hamburger">
                         <span></span>
                         <span></span>
@@ -85,7 +86,7 @@
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="modern-mobile-menu">
+        <div id="mobile-menu" class="modern-mobile-menu hidden">
             <div class="px-4 pt-4 pb-6 space-y-1">
                 <a href="#home" class="modern-mobile-link">
                     <span class="mobile-link-icon">🏠</span>
@@ -123,6 +124,7 @@
                     <span class="mobile-link-icon">💝</span>
                     <span>Donate Now</span>
                 </a>
+
             </div>
         </div>
     </nav>
@@ -157,13 +159,13 @@
                             <span class="group-hover:translate-x-1 transition-transform hidden sm:inline">→</span>
                         </span>
                     </a>
-                    <a href="#volunteer" class="group w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white/10 backdrop-blur-md border-2 border-white/30 text-white font-bold text-base sm:text-lg rounded-2xl hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                    <button type="button" class="open-quick-form group w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white/10 backdrop-blur-md border-2 border-white/30 text-white font-bold text-base sm:text-lg rounded-2xl hover:bg-white/20 transition-all duration-300 hover:scale-105">
                         <span class="flex items-center justify-center gap-2 sm:gap-3">
                             <span class="text-xl sm:text-2xl">🤝</span>
                             <span>Be a Volunteer</span>
                             <span class="group-hover:translate-x-1 transition-transform hidden sm:inline">→</span>
                         </span>
-                    </a>
+                    </button>
                 </div>
             </div>
             
@@ -201,14 +203,14 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-10 sm:py-14 lg:py-18 relative overflow-hidden">
+    <section id="about" class="py-8 sm:py-12 lg:py-16 xl:py-20 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-b from-white via-soft-cream/30 to-white"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 relative">
             <div class="text-center mb-12 sm:mb-16 md:mb-20 fade-in-section">
                 <div class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-warm-orange/10 to-coral/10 rounded-full">
                     <p class="text-warm-orange font-semibold text-xs sm:text-sm">Our Story</p>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2" data-i18n="about_title">
                     About Samsakar Trust
                 </h2>
                 <div class="w-20 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-warm-orange via-coral to-sunset mx-auto rounded-full"></div>
@@ -265,14 +267,14 @@
     </section>
 
     <!-- Causes Section -->
-    <section id="causes" class="py-10 sm:py-14 lg:py-18 relative overflow-hidden">
+    <section id="causes" class="py-8 sm:py-12 lg:py-16 xl:py-20 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-soft-cream via-white to-ivory"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 relative">
             <div class="text-center mb-12 sm:mb-16 md:mb-20 fade-in-section">
                 <div class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-warm-orange/10 to-coral/10 rounded-full">
                     <p class="text-warm-orange font-semibold text-xs sm:text-sm">What We Do</p>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2" data-i18n="causes_title">
                     Our Causes
                 </h2>
                 <div class="w-20 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-warm-orange via-coral to-sunset mx-auto rounded-full mb-4 sm:mb-6"></div>
@@ -397,24 +399,32 @@
             <div class="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 items-start max-w-5xl mx-auto">
                 <div class="fade-in-section qr-section" id="qr-scanner-section">
                     <div class="bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-white/20 shadow-2xl">
-                        <h3 class="text-lg sm:text-xl font-poppins font-bold text-white mb-4 sm:mb-5 text-center">Quick UPI Donation</h3>
+                        <h3 class="text-lg sm:text-xl font-poppins font-bold text-white mb-4 sm:mb-5 text-center" data-i18n="donate_quick_upi">Quick UPI Donation</h3>
                         
-                        <div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-6 mb-4 relative">
-                            <div class="qr-code-wrapper mx-auto">
+                        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 mb-4 relative text-center">
+                            <!-- QR scanner image -->
+                            <div class="qr-code-wrapper mx-auto mb-4">
                                 <img src="qr-code.png" alt="UPI QR Code" class="qr-code-image">
                             </div>
-                            <div class="absolute top-2 right-2 bg-warm-orange text-white px-2 py-1 rounded-full text-xs font-bold animate-pulse">
-                                SCAN ME
+                            <!-- Bank details (text) -->
+                            <div class="text-white/95 text-sm sm:text-base leading-relaxed">
+                                <p class="font-bold mb-2">Bank Transfer Details (for direct transfer)</p>
+                                <p><strong>Account Name:</strong> Samsakar Trust</p>
+                                <p><strong>Bank:</strong> HDFC Bank</p>
+                                <p><strong>Account Number:</strong> 50200059634192</p>
+                                <p><strong>IFSC:</strong> HDFC0001039</p>
+                                <p class="mt-2 text-xs text-white/80">Please include your name in the transaction remarks so we can acknowledge your donation.</p>
                             </div>
                         </div>
                         
                         <div class="text-center space-y-2 sm:space-y-3 mb-4">
                             <p class="text-sm sm:text-base font-bold text-white">Scan this QR to donate instantly via</p>
                             <div class="flex justify-center gap-2 flex-wrap">
-                                <span class="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30">UPI</span>
-                                <span class="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30">PayTM</span>
-                                <span class="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30">Google Pay</span>
-                                <span class="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30">PhonePe</span>
+                                <!-- Buttons that attempt to open UPI intent and copy UPI ID -->
+                                <button type="button" class="payment-btn px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30" data-type="upi" data-upi="samsakartrust@paytm" data-upi-link="upi://pay?pa=samsakartrust@paytm&pn=Samsakar%20Trust&tn=Donation&cu=INR">UPI</button>
+                                <button type="button" class="payment-btn px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30" data-type="paytm" data-upi="samsakartrust@paytm" data-upi-link="upi://pay?pa=samsakartrust@paytm&pn=Samsakar%20Trust&tn=Donation&cu=INR">PayTM</button>
+                                <button type="button" class="payment-btn px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30" data-type="gpay" data-upi="samsakartrust@paytm" data-upi-link="upi://pay?pa=samsakartrust@paytm&pn=Samsakar%20Trust&tn=Donation&cu=INR">Google Pay</button>
+                                <button type="button" class="payment-btn px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold text-white border border-white/30" data-type="phonepe" data-upi="samsakartrust@paytm" data-upi-link="upi://pay?pa=samsakartrust@paytm&pn=Samsakar%20Trust&tn=Donation&cu=INR">PhonePe</button>
                             </div>
                         </div>
                         
@@ -422,8 +432,8 @@
                             <p class="text-white/90 text-xs text-center leading-relaxed">
                                 <strong>UPI ID:</strong> samsakartrust@paytm<br>
                                 <strong>Account Name:</strong> Samsakar Trust<br>
-                                <strong>Account Number:</strong> 1234567890123456<br>
-                                <strong>IFSC:</strong> SBIN0001234
+                                <strong>Account Number:</strong> 50200059634192<br>
+                                <strong>IFSC:</strong> HDFC0001039
                             </p>
                         </div>
                         
@@ -434,13 +444,36 @@
                                 <strong>✓ Tax Benefits:</strong> Eligible for 80G tax deduction
                             </p>
                         </div>
+                        
+                        <!-- Bank Details -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10 mt-4">
+                            <h4 class="text-white font-bold text-sm mb-3 text-center">Bank Transfer Details</h4>
+                            <div class="space-y-2 text-white/90 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="font-semibold">Account Name:</span>
+                                    <span>Samsakar Trust</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-semibold">Account Number:</span>
+                                    <span>50200059634192</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-semibold">IFSC Code:</span>
+                                    <span>HDFC0001039</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-semibold">Branch:</span>
+                                    <span>HDFC Bank, Rajarajeshwari Nagar, Bangalore</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
                 <div class="fade-in-section">
                     <div class="bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-white/20 shadow-2xl">
-                        <h3 class="text-lg sm:text-xl font-poppins font-bold text-white mb-4 sm:mb-5 text-center">Select Donation Amount</h3>
-                        
+                        <h3 class="text-lg sm:text-xl font-poppins font-bold text-white mb-4 sm:mb-5 text-center" data-i18n="donate_select_amount">Select Donation Amount</h3>
+
                         <div class="grid grid-cols-2 gap-3 mb-4">
                             <button class="donation-amount-btn group" data-amount="500">
                                 <span class="text-lg sm:text-xl font-bold">₹500</span>
@@ -455,22 +488,22 @@
                                 <span class="text-base sm:text-lg font-bold">Custom</span>
                             </button>
                         </div>
-                        
+
                         <div id="custom-amount-wrapper" class="hidden mb-4">
                             <input type="number" id="custom-amount" placeholder="Enter amount" class="w-full px-4 py-3 rounded-xl text-deep-green font-bold text-lg focus:outline-none focus:ring-4 focus:ring-warm-orange/50 transition-all">
                         </div>
-                        
+
                         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 mb-4 border border-white/10">
                             <div class="flex justify-between items-center gap-2">
                                 <span class="text-sm sm:text-base text-white font-semibold">Selected Amount:</span>
                                 <span class="text-xl sm:text-2xl font-poppins font-black bg-gradient-to-r from-warm-orange to-coral bg-clip-text text-transparent" id="selected-amount">₹0</span>
                             </div>
                         </div>
-                        
+
                         <button id="proceed-donate-btn" class="w-full bg-gradient-to-r from-warm-orange via-coral to-sunset text-white font-bold py-3 sm:py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-2xl shadow-warm-orange/40 hover:shadow-warm-orange/60 text-sm sm:text-base">
-                            Scan QR Code to Donate
+                            <span data-i18n="btn_scan_qr">Scan QR Code to Donate</span>
                         </button>
-                        
+
                         <div class="mt-4 bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
                             <div class="flex items-start gap-2">
                                 <div class="text-2xl flex-shrink-0">🔒</div>
@@ -487,13 +520,13 @@
     </section>
 
     <!-- Events Section -->
-    <section id="events" class="py-10 sm:py-14 lg:py-18 relative overflow-hidden bg-gradient-to-b from-white via-soft-cream/30 to-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="events" class="py-8 sm:py-12 lg:py-16 xl:py-20 relative overflow-hidden bg-gradient-to-b from-white via-soft-cream/30 to-white">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             <div class="text-center mb-12 sm:mb-16 md:mb-20 fade-in-section">
                 <div class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-warm-orange/10 to-coral/10 rounded-full">
                     <p class="text-warm-orange font-semibold text-xs sm:text-sm">Get Involved</p>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2" data-i18n="events_title">
                     Upcoming Events
                 </h2>
                 <div class="w-20 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-warm-orange via-coral to-sunset mx-auto rounded-full mb-4 sm:mb-6"></div>
@@ -524,9 +557,7 @@
                         <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
                             Free medical check-ups, consultations, and medicines for the underprivileged community.
                         </p>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform?embedded=true" target="_blank" rel="noopener noreferrer" class="block w-full px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-deep-green via-forest to-emerald text-white font-bold text-sm sm:text-base rounded-lg sm:rounded-xl hover:shadow-lg hover:shadow-deep-green/30 transition-all hover:scale-105 text-center">
-                            Join Now
-                        </a>
+                        <button type="button" class="open-quick-form block w-full px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-deep-green via-forest to-emerald text-white font-bold text-sm sm:text-base rounded-lg sm:rounded-xl hover:shadow-lg hover:shadow-deep-green/30 transition-all hover:scale-105 text-center">Join Now</button>
                     </div>
                 </div>
 
@@ -551,9 +582,7 @@
                         <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
                             Help us distribute nutritious meals to over 1000 families in need this holiday season.
                         </p>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform?embedded=true" target="_blank" rel="noopener noreferrer" class="block w-full px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-deep-green via-forest to-emerald text-white font-bold text-sm sm:text-base rounded-lg sm:rounded-xl hover:shadow-lg hover:shadow-deep-green/30 transition-all hover:scale-105 text-center">
-                            Join Now
-                        </a>
+                        <button type="button" class="open-quick-form block w-full px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-deep-green via-forest to-emerald text-white font-bold text-sm sm:text-base rounded-lg sm:rounded-xl hover:shadow-lg hover:shadow-deep-green/30 transition-all hover:scale-105 text-center">Join Now</button>
                     </div>
                 </div>
 
@@ -578,9 +607,7 @@
                         <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
                             Interactive learning sessions and distribution of school supplies to underprivileged children.
                         </p>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform?embedded=true" target="_blank" rel="noopener noreferrer" class="block w-full px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-deep-green via-forest to-emerald text-white font-bold text-sm sm:text-base rounded-lg sm:rounded-xl hover:shadow-lg hover:shadow-deep-green/30 transition-all hover:scale-105 text-center">
-                            Join Now
-                        </a>
+                        <button type="button" class="open-quick-form block w-full px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-deep-green via-forest to-emerald text-white font-bold text-sm sm:text-base rounded-lg sm:rounded-xl hover:shadow-lg hover:shadow-deep-green/30 transition-all hover:scale-105 text-center">Join Now</button>
                     </div>
                 </div>
             </div>
@@ -588,13 +615,13 @@
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimonials" class="py-10 sm:py-14 lg:py-18 relative overflow-hidden bg-gradient-to-b from-white via-soft-cream/30 to-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" class="py-8 sm:py-12 lg:py-16 xl:py-20 relative overflow-hidden bg-gradient-to-b from-white via-soft-cream/30 to-white">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             <div class="text-center mb-12 sm:mb-16 md:mb-20 fade-in-section">
                 <div class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-warm-orange/10 to-coral/10 rounded-full">
                     <p class="text-warm-orange font-semibold text-xs sm:text-sm">Voices of Hope</p>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2" data-i18n="testimonials_title">
                     Testimonials
                 </h2>
                 <div class="w-20 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-warm-orange via-coral to-sunset mx-auto rounded-full mb-4 sm:mb-6"></div>
@@ -734,13 +761,13 @@
     </section>
 
     <!-- Gallery Section -->
-    <section id="gallery" class="py-10 sm:py-14 lg:py-18 relative overflow-hidden bg-gradient-to-br from-soft-cream via-white to-ivory">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="gallery" class="py-8 sm:py-12 lg:py-16 xl:py-20 relative overflow-hidden bg-gradient-to-br from-soft-cream via-white to-ivory">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             <div class="text-center mb-12 sm:mb-16 md:mb-20 fade-in-section">
                 <div class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-warm-orange/10 to-coral/10 rounded-full">
                     <p class="text-warm-orange font-semibold text-xs sm:text-sm">Our Impact</p>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-3 sm:mb-4 px-2" data-i18n="gallery_title">
                     Women Empowerment Gallery
                 </h2>
                 <div class="w-20 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-warm-orange via-coral to-sunset mx-auto rounded-full mb-4 sm:mb-6"></div>
@@ -749,7 +776,7 @@
                 </p>
             </div>
             
-            <!-- Gallery Filter Buttons -->
+            <!-- Gallery Filter Buttons and Upload -->
             <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 fade-in-section">
                 <button class="gallery-filter-btn active px-4 sm:px-6 py-2 sm:py-2.5 bg-gradient-to-r from-warm-orange to-coral text-white font-bold text-sm sm:text-base rounded-full transition-all duration-300 hover:scale-105" data-filter="all">
                     All
@@ -763,11 +790,39 @@
                 <button class="gallery-filter-btn px-4 sm:px-6 py-2 sm:py-2.5 bg-white text-deep-green border-2 border-deep-green font-bold text-sm sm:text-base rounded-full transition-all duration-300 hover:scale-105 hover:bg-deep-green hover:text-white" data-filter="events">
                     Events
                 </button>
+                <button id="upload-btn" class="px-4 sm:px-6 py-2 sm:py-2.5 bg-gradient-to-r from-emerald-500 to-green-500 text-white font-bold text-sm sm:text-base rounded-full transition-all duration-300 hover:scale-105 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Upload Images
+                </button>
             </div>
             
             <!-- Gallery Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="gallery-grid">
-                <!-- Gallery Item 1 - Image -->
+                <!-- Gallery Item 1 - Training Session -->
+                <div class="gallery-item group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 fade-in-section cursor-pointer gallery-image-item" data-category="training" data-type="image" data-src="uploaded_images/training_session.jpg">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="uploaded_images/training_session.jpg" alt="Medical Training Session" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                            <p class="text-white font-bold text-sm sm:text-base">Medical Training Session</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 - Group Photo -->
+                <div class="gallery-item group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 fade-in-section cursor-pointer gallery-image-item" data-category="events" data-type="image" data-src="uploaded_images/group_photo.jpg">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="uploaded_images/group_photo.jpg" alt="Community Event" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-4 left-4 right-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                            <p class="text-white font-bold text-sm sm:text-base">Community Event</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 - Original Training -->
                 <div class="gallery-item group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 fade-in-section cursor-pointer gallery-image-item" data-category="training" data-type="image" data-src="attached_assets/WhatsApp Image 2025-11-04 at 10.18.12 AM_1762329925065.jpeg">
                     <div class="relative aspect-[4/3] overflow-hidden">
                         <img src="attached_assets/WhatsApp Image 2025-11-04 at 10.18.12 AM_1762329925065.jpeg" alt="Women Empowerment Training" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
@@ -778,7 +833,7 @@
                     </div>
                 </div>
 
-                <!-- Gallery Item 2 - Image -->
+                <!-- Gallery Item 4 - Original Success -->
                 <div class="gallery-item group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 fade-in-section cursor-pointer gallery-image-item" data-category="success" data-type="image" data-src="attached_assets/WhatsApp Image 2025-11-04 at 10.18.12 AM_1762328730683.jpeg">
                     <div class="relative aspect-[4/3] overflow-hidden">
                         <img src="attached_assets/WhatsApp Image 2025-11-04 at 10.18.12 AM_1762328730683.jpeg" alt="Empowered Women" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
@@ -928,13 +983,13 @@
     </section>
 
     <!-- Volunteer Section -->
-    <section id="volunteer" class="py-8 sm:py-12 lg:py-16 relative overflow-hidden bg-gradient-to-br from-soft-cream via-white to-ivory">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="volunteer" class="py-8 sm:py-12 lg:py-16 xl:py-20 relative overflow-hidden bg-gradient-to-br from-soft-cream via-white to-ivory">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             <div class="text-center mb-6 sm:mb-8 fade-in-section">
                 <div class="inline-block mb-2 sm:mb-3 px-3 sm:px-4 py-1 sm:py-1.5 bg-gradient-to-r from-warm-orange/10 to-coral/10 rounded-full">
                     <p class="text-warm-orange font-semibold text-xs sm:text-sm">Join Us</p>
                 </div>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-2 sm:mb-3 px-2">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-poppins font-black bg-gradient-to-r from-deep-green via-forest to-emerald bg-clip-text text-transparent mb-2 sm:mb-3 px-2" data-i18n="volunteer_title">
                     Join Our Volunteer Family
                 </h2>
                 <div class="w-20 sm:w-24 h-1 bg-gradient-to-r from-warm-orange via-coral to-sunset mx-auto rounded-full mb-3 sm:mb-4"></div>
@@ -945,7 +1000,7 @@
             
             <div class="fade-in-section max-w-4xl mx-auto">
                 <div class="bg-white rounded-2xl shadow-2xl p-4 sm:p-6 border border-gray-100">
-                    <h3 class="text-lg sm:text-xl font-poppins font-bold bg-gradient-to-r from-deep-green to-forest bg-clip-text text-transparent mb-3 sm:mb-4 text-center">
+                    <h3 class="text-lg sm:text-xl font-poppins font-bold bg-gradient-to-r from-deep-green to-forest bg-clip-text text-transparent mb-3 sm:mb-4 text-center" data-i18n="volunteer_form_title">
                         Volunteer Registration Form
                     </h3>
                     
@@ -956,19 +1011,23 @@
                             </p>
                         </div>
                         
-                        <!-- Google Forms Embed - Compact Size -->
-                        <div class="w-full rounded-xl overflow-hidden border border-gray-200" style="height: 500px;">
-                            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform?embedded=true" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0" style="border: none;">Loading…</iframe>
-                        </div>
-                        
-                        <div class="text-center pt-1">
-                            <p class="text-xs text-gray-500">
-                                Having trouble viewing the form? 
-                                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform" target="_blank" rel="noopener noreferrer" class="text-warm-orange font-semibold hover:underline">
-                                    Open in new window
-                                </a>
-                            </p>
-                        </div>
+                        <!-- Volunteer Form -->
+                        <form id="volunteer-form" class="space-y-3">
+                            <div>
+                                <label for="vol-name" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_name">Name</label>
+                                <input id="vol-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Your full name">
+                            </div>
+                            <div>
+                                <label for="vol-phone" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_phone">Phone Number</label>
+                                <input id="vol-phone" type="tel" inputmode="numeric" pattern="[0-9]{10,}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="10-digit mobile number">
+                            </div>
+                            <div>
+                                <label for="vol-desc" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_description">Description</label>
+                                <textarea id="vol-desc" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Tell us briefly about yourself"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-warm-orange via-coral to-sunset text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.02]" data-i18n="btn_submit">Submit</button>
+                            <p id="vol-msg" class="text-sm text-center"></p>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -976,18 +1035,18 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-10 sm:py-14 lg:py-18 bg-gradient-to-br from-deep-green via-forest to-emerald text-white relative overflow-hidden">
+    <section id="contact" class="py-8 sm:py-12 lg:py-16 xl:py-20 bg-gradient-to-br from-deep-green via-forest to-emerald text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-10">
             <div class="absolute top-20 left-10 w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-warm-orange rounded-full blur-3xl"></div>
             <div class="absolute bottom-20 right-10 w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-mint rounded-full blur-3xl"></div>
         </div>
         
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 relative">
             <div class="text-center mb-12 sm:mb-16 fade-in-section">
                 <div class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
                     <p class="text-white/90 font-semibold text-xs sm:text-sm">Let's Connect</p>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black text-white mb-3 sm:mb-4 px-2">Get In Touch</h2>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-black text-white mb-3 sm:mb-4 px-2" data-i18n="contact_title">Get In Touch</h2>
                 <div class="w-20 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-warm-orange via-coral to-sunset mx-auto rounded-full"></div>
             </div>
             
@@ -1061,6 +1120,8 @@
                             <iframe src="https://maps.google.com/maps?q=Samsakar+Trust,+123+Hope+Street,+Charity+Avenue,+Bengaluru,+Karnataka+560001&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="grayscale-[50%] opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-500"></iframe>
                         </div>
                     </div>
+                    
+
                 </div>
             </div>
         </div>
@@ -1088,15 +1149,15 @@
     </button>
 
     <!-- Cause Modal with Detailed Information -->
-    <div id="cause-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 overflow-y-auto">
+    <div id="cause-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 overflow-y-auto">
         <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="cause-modal-backdrop"></div>
-        <div class="relative bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full p-6 sm:p-8 md:p-10 shadow-2xl my-8">
-            <button id="cause-modal-close" class="absolute top-4 right-4 w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-all duration-300 hover:scale-110 z-10">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="relative bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl max-w-xs sm:max-w-2xl lg:max-w-4xl xl:max-w-5xl w-full p-4 sm:p-6 lg:p-8 xl:p-10 shadow-2xl my-4 sm:my-8 max-h-[95vh] overflow-y-auto">
+            <button id="cause-modal-close" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-lg sm:rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-all duration-300 hover:scale-110 z-10">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
-            <div id="cause-modal-content" class="space-y-6">
+            <div id="cause-modal-content" class="space-y-4 sm:space-y-6">
                 <!-- Detailed content will be inserted here by JavaScript -->
             </div>
         </div>
@@ -1133,6 +1194,98 @@
                     <!-- Content will be inserted here -->
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Quick Form Modal (Name + Phone) -->
+    <div id="quick-form-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+        <div id="quick-form-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+            <button id="quick-form-close" class="absolute top-3 right-3 w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div class="text-center mb-4">
+                <h3 class="text-xl sm:text-2xl font-poppins font-bold bg-gradient-to-r from-deep-green to-forest bg-clip-text text-transparent">Join Us</h3>
+                <p class="text-gray-600 text-sm mt-1">Fill your details and we’ll reach out.</p>
+            </div>
+            <form id="quick-form" class="space-y-3">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Name</label>
+                    <input id="qf-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Your full name">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
+                    <input id="qf-phone" type="tel" inputmode="numeric" pattern="[0-9]{10,}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="10-digit mobile number">
+                </div>
+                <input id="qf-source" type="hidden" value="general">
+                <button id="qf-submit" type="submit" class="w-full bg-gradient-to-r from-warm-orange via-coral to-sunset text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.02]">
+                    Submit
+                </button>
+                <p id="qf-note" class="text-[11px] text-gray-500 text-center">Data is stored securely for admin review.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Upload Modal -->
+    <div id="upload-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+        <div id="upload-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button id="upload-close" class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-poppins font-bold bg-gradient-to-r from-emerald-500 to-green-500 bg-clip-text text-transparent mb-2">Upload Images</h3>
+                <p class="text-gray-600">Add new images to the gallery</p>
+            </div>
+            
+            <form id="upload-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Select Images</label>
+                    <div id="drop-zone" class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 transition-colors cursor-pointer">
+                        <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <p class="text-gray-600 mb-2">Drag and drop files here or click to browse</p>
+                        <p class="text-sm text-gray-500">Supports: JPG, PNG, GIF, MP4, WebM (Max 10MB each)</p>
+                        <input type="file" id="file-input" multiple accept="image/*,video/*" class="hidden">
+                    </div>
+                </div>
+                
+                <div id="preview-container" class="hidden">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Preview</label>
+                    <div id="image-previews" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+                </div>
+                
+                <div>
+                    <label for="upload-section" class="block text-sm font-semibold text-gray-700 mb-2">Section</label>
+                    <select id="upload-section" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30">
+                        <option value="gallery">Gallery</option>
+                        <option value="testimonials">Testimonials</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="image-category" class="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                    <select id="image-category" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30">
+                        <option value="training">Training Programs</option>
+                        <option value="success">Success Stories</option>
+                        <option value="events">Events</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="image-description" class="block text-sm font-semibold text-gray-700 mb-2">Description (Optional)</label>
+                    <input type="text" id="image-description" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Brief description of the images">
+                </div>
+                
+                <button type="submit" id="upload-submit" class="w-full bg-gradient-to-r from-emerald-500 to-green-500 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed">
+                    Upload Images
+                </button>
+            </form>
         </div>
     </div>
 
