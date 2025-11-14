@@ -9,6 +9,93 @@ document.addEventListener('DOMContentLoaded', function() {
     const navbar = document.getElementById('navbar');
     const scrollTopBtn = document.getElementById('scroll-top');
     
+    // ---------- i18n / translation data & helpers ----------
+    const TRANSLATIONS = {
+        en: {
+            nav_home: 'Home', nav_about: 'About', nav_causes: 'Causes', nav_events: 'Events', nav_testimonials: 'Testimonials', nav_gallery: 'Gallery', nav_volunteer: 'Volunteer', nav_contact: 'Contact', nav_donate: 'Donate', language_label: 'Language',
+            hero_title: 'Lend Your Heart To\nChange A Child\'s Story',
+            hero_subtext: 'Join our mission to bring hope and help to those in need. Every act of kindness creates ripples of change.',
+            qf_title: 'Join Us', qf_subtext: 'Fill your details and we’ll reach out.', qf_name_label: 'Name', qf_name_placeholder: 'Your full name', qf_phone_label: 'Phone Number', qf_phone_placeholder: '10-digit mobile number', qf_submit: 'Submit', qf_note: 'Data is stored securely for admin review.',
+            about_title: 'About Samsakar Trust', causes_title: 'Our Causes', events_title: 'Upcoming Events', testimonials_title: 'Testimonials', gallery_title: 'Women Empowerment Gallery', volunteer_title: 'Join Our Volunteer Family', volunteer_form_title: 'Volunteer Registration Form', label_name: 'Name', label_phone: 'Phone Number', label_description: 'Description', btn_submit: 'Submit', vol_desc_placeholder: 'Tell us briefly about yourself',
+            success_title: 'Information Successfully Submitted!', success_thanks: 'Thank you', success_nextstep: 'Our team will contact you within 24-48 hours', need_assist: 'Need immediate assistance?', contact_phone: 'Call us at +91-XXXX-XXXX', contact_email: 'Email: info@samsakartrust.org', event_registration: 'Event Registration', volunteer_registration: 'Volunteer Registration', general_inquiry: 'General Inquiry'
+        },
+        kn: {
+            nav_home: 'ಮುಖ್ಯಪುಟ', nav_about: 'ನಮ್ಮ ಬಗ್ಗೆ', nav_causes: 'ಕಾರಣಗಳು', nav_events: 'ಕಾರ್ಯಕ್ರಮಗಳು', nav_testimonials: 'ಪ್ರಶಂಸೆಗಳು', nav_gallery: 'ಗ್ಯಾಲರಿ', nav_volunteer: 'ಸ್ವಯಂಸೇವಕ', nav_contact: 'ಸಂಪರ್ಕ', nav_donate: 'ದಾನ ಮಾಡಿ', language_label: 'ಭಾಷೆ',
+            hero_title: 'ಮಕ್ಕಳ ಕಥೆಯನ್ನು ಬದಲಾಯಿಸಲು\nನಿಮ್ಮ ಹೃದಯವನ್ನು ನೀಡಿ',
+            hero_subtext: 'ನಮ್ಮ ಕಾರ್ಯಕ್ಕೆ ಸೇರಿ — ಪ್ರತಿಯೊಂದು ದಯೆಯ ಕ್ರಿಯೆಯೂ ಬದಲಾವಣೆಯನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ.',
+            qf_title: 'ನಮ್ಮೊಂದಿಗೇ ಸೇರಿ', qf_subtext: 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ, ನಾವು ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.', qf_name_label: 'ಹೆಸರು', qf_name_placeholder: 'ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು', qf_phone_label: 'ದೂರವಾಣಿ ಸಂಖ್ಯೆ', qf_phone_placeholder: '10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', qf_submit: 'ಸಲ್ಲಿಸಿ', qf_note: 'ಅಡ್ಮಿನ್ ಪರಿಶೀಲನೆಗಾಗಿ ಡೇಟಾವನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ.',
+            about_title: 'Samsakar Trust ಬಗ್ಗೆ', causes_title: 'ನಮ್ಮ ಕಾರಣಗಳು', events_title: 'ಮುಂದಿನ ಕಾರ್ಯಕ್ರಮಗಳು', testimonials_title: 'ಪ್ರಶಂಸೆಗಳು', gallery_title: 'ಮಹಿಳಾ ಪೌಲಸುತ್ವ ಗ್ಯಾಲರಿ', volunteer_title: 'ನಮ್ಮ ಸ್ವಯಂಸೇವಕರ ಕುಟುಂಬದಲ್ಲಿಗೆ ಸೇರಿ', volunteer_form_title: 'ಸ್ವಯಂಸೇವಕರ ನೋಂದಣಿ ಫಾರ್ಮ್', label_name: 'ಹೆಸರು', label_phone: 'ದೂರವಾಣಿ', label_description: 'ವಿವರಣೆ', btn_submit: 'ಸಲ್ಲಿಸಿ', vol_desc_placeholder: 'ನಿಮ್ಮ ಬಗ್ಗೆ ಸಂಕ್ಷೇಪವಾಗಿ ನಮಗೆ ತಿಳಿಸಿ',
+            success_title: 'ಮಾಹಿತಿ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಯಿತು!', success_thanks: 'ಧನ್ಯವಾದಗಳು', success_nextstep: 'ನಮ್ಮ ತಂಡವು 24-48 ಗಂಟೆಗಳೊಳಗೆ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ', need_assist: 'ತಕ್ಷಣ ಸಹಾಯ ಬೇಕೇ?', contact_phone: 'ಕರೆ ಮಾಡಿ: +91-XXXX-XXXX', contact_email: 'ಇಮೇಲ್: info@samsakartrust.org', event_registration: 'ಇವೆಂಟ್ ನೋಂದಣಿ', volunteer_registration: 'ಸ್ವಯಂಸೇವಕರ ನೋಂದಣಿ', general_inquiry: 'ಸಾಮಾನ್ಯ ವಿಚಾರಣೆ'
+        }
+    };
+
+    function getStoredLang() { return localStorage.getItem('site_lang') || 'en'; }
+    function setStoredLang(lang) { localStorage.setItem('site_lang', lang); }
+
+    function applyTranslations(lang) {
+        document.body.classList.add('i18n-transition');
+        // fade-out then update
+        document.body.style.opacity = '0';
+        setTimeout(() => {
+            const dict = TRANSLATIONS[lang] || TRANSLATIONS['en'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (!el.hasAttribute('data-i18n-default')) {
+                    el.setAttribute('data-i18n-default', el.textContent.trim());
+                }
+                const txt = dict[key] || el.getAttribute('data-i18n-default') || '';
+                el.textContent = txt;
+            });
+
+            // placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(inp => {
+                const key = inp.getAttribute('data-i18n-placeholder');
+                if (!inp.hasAttribute('data-i18n-placeholder-default')) {
+                    inp.setAttribute('data-i18n-placeholder-default', inp.getAttribute('placeholder') || '');
+                }
+                const ph = dict[key] || inp.getAttribute('data-i18n-placeholder-default') || '';
+                inp.setAttribute('placeholder', ph);
+            });
+
+            // small special-case: hero title may contain linebreaks
+            const hero = document.querySelector('[data-i18n="hero_title"]');
+            if (hero) {
+                const v = dict['hero_title'] || hero.getAttribute('data-i18n-default');
+                const parts = v.split('\n');
+                hero.innerHTML = parts.map((p, i) => i === parts.length - 1 ? `<span class="bg-gradient-to-r from-sunset via-coral to-warm-orange bg-clip-text text-transparent drop-shadow-lg">${p}</span>` : `${p}<br class="hidden sm:block">`).join('');
+            }
+
+            // finished - fade-in
+            document.body.style.opacity = '1';
+            setTimeout(() => document.body.classList.remove('i18n-transition'), 300);
+        }, 160);
+    }
+
+    // wire language UI
+    const languageBtn = document.getElementById('language-btn');
+    const languageMenu = document.getElementById('language-menu');
+    if (languageBtn) {
+        languageBtn.addEventListener('click', () => {
+            languageMenu.classList.toggle('hidden');
+            const exp = languageMenu.classList.contains('hidden') ? 'false' : 'true';
+            languageBtn.setAttribute('aria-expanded', exp);
+        });
+    }
+    if (languageMenu) {
+        languageMenu.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-lang]');
+            if (!btn) return;
+            const lang = btn.getAttribute('data-lang');
+            setStoredLang(lang);
+            applyTranslations(lang);
+            languageMenu.classList.add('hidden');
+            languageBtn.setAttribute('aria-expanded','false');
+        });
+    }
+
+    // apply stored language on load
+    setTimeout(() => applyTranslations(getStoredLang()), 60);
+    
     mobileMenuBtn.addEventListener('click', function() {
         mobileMenu.classList.toggle('active');
         // Toggle Tailwind "hidden" so the menu actually appears/disappears
@@ -22,6 +109,48 @@ document.addEventListener('DOMContentLoaded', function() {
         // update accessibility attribute
         const expanded = mobileMenu.classList.contains('active') ? 'true' : 'false';
         mobileMenuBtn.setAttribute('aria-expanded', expanded);
+    });
+
+    // Close mobile menu when clicking outside or on resize to desktop
+    document.addEventListener('click', function(e) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        const isInside = mobileMenu.contains(e.target) || mobileMenuBtn.contains(e.target) || (languageMenu && languageMenu.contains(e.target));
+        // if click outside and menu is visible -> close
+        if (!isInside && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+            mobileMenuBtn.setAttribute('aria-expanded','false');
+        }
+    });
+
+    // Close mobile menu when any mobile link is clicked (safer fallback)
+    mobileMenu?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+                mobileMenuBtn.setAttribute('aria-expanded','false');
+            }
+        });
+    });
+
+    // Ensure menu is closed if resizing to desktop width
+    window.addEventListener('resize', function() {
+        try {
+            if (window.innerWidth >= 768) {
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('active');
+                    mobileMenuBtn.classList.remove('active');
+                    document.body.classList.remove('no-scroll');
+                    mobileMenuBtn.setAttribute('aria-expanded','false');
+                }
+            }
+        } catch (err) { /* ignore */ }
     });
     
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -580,6 +709,63 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 
+    // Success confirmation modal function
+    function showSuccessModal(userName, source) {
+        // Create success modal using translations
+        const lang = getStoredLang();
+        const t = TRANSLATIONS[lang] || TRANSLATIONS['en'];
+        const successModal = document.createElement('div');
+        successModal.className = 'fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm';
+        const eventType = source === 'event' ? (t.event_registration || 'Event Registration') : (t.volunteer_registration || 'Volunteer Registration');
+        const title = t.success_title || 'Information Successfully Submitted!';
+        const thanks = t.success_thanks || 'Thank you';
+        const nextstep = t.success_nextstep || 'Our team will contact you within 24-48 hours';
+        const needAssist = t.need_assist || 'Need immediate assistance?';
+        const contactPhone = t.contact_phone || 'Call us at +91-XXXX-XXXX';
+        const contactEmail = t.contact_email || 'Email: info@samsakartrust.org';
+
+        successModal.innerHTML = `
+            <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl transform animate-bounce-in">
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-gray-900 mb-2">${title}</h3>
+                    <p class="text-gray-600 mb-4">${thanks} <strong class="text-emerald-600">${userName}</strong> ${t.success_message_suffix || 'for your interest in joining us.'}</p>
+
+                    <div class="bg-emerald-50 rounded-xl p-4 mb-4 text-left">
+                        <h4 class="font-bold text-emerald-800 mb-2">📝 ${t.submission_details_label || 'Your submission details:'}</h4>
+                        <ul class="text-sm text-emerald-700 space-y-1">
+                            <li>• <strong>${t.label_type || 'Type:'}</strong> ${eventType}</li>
+                            <li>• <strong>${t.label_status || 'Status:'}</strong> ${t.status_received || 'Successfully received'}</li>
+                            <li>• <strong>${t.label_next || 'Next Step:'}</strong> ${nextstep}</li>
+                            <li>• <strong>${t.label_ref || 'Reference:'}</strong> ${Date.now().toString().slice(-6)}</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-xl p-4 mb-6 text-left">
+                        <h4 class="font-bold text-blue-800 mb-2">📞 ${needAssist}</h4>
+                        <p class="text-sm text-blue-700">${contactPhone}<br>${contactEmail}</p>
+                    </div>
+
+                    <button onclick="this.closest('.fixed').remove()" class="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.02] shadow-lg">${t.success_cta || 'Got it! Thanks ✨'}</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(successModal);
+
+        // Auto-close after 10 seconds
+        setTimeout(() => {
+            if (document.body.contains(successModal)) {
+                successModal.style.opacity = '0';
+                setTimeout(() => successModal.remove(), 300);
+            }
+        }, 10000);
+    }
+
     
     quickForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -609,11 +795,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 body: formData
             });
 
+            // Show enhanced success message modal instead of simple toast
+            showSuccessModal(name, source);
+            
+            // Also show a simple toast for immediate feedback
             const toast = document.createElement('div');
             toast.className = 'fixed top-24 right-4 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl z-50 animate-fade-in-up';
-            toast.textContent = source === 'event' ? 'Thanks! We will contact you about the event.' : 'Thanks! Your details were submitted.';
+            toast.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Information submitted successfully!</span>
+                </div>
+            `;
             document.body.appendChild(toast);
-            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2000);
             
             closeQuickForm();
             

@@ -60,19 +60,32 @@
                     </div>
                 </div>
                 <div class="hidden md:flex items-center gap-2">
-                    <a href="#home" class="modern-nav-link">Home</a>
-                    <a href="#about" class="modern-nav-link">About</a>
-                    <a href="#causes" class="modern-nav-link">Causes</a>
-                    <a href="#events" class="modern-nav-link">Events</a>
-                    <a href="#testimonials" class="modern-nav-link">Testimonials</a>
-                    <a href="#gallery" class="modern-nav-link">Gallery</a>
-                    <a href="#volunteer" class="modern-nav-link">Volunteer</a>
-                    <a href="#contact" class="modern-nav-link">Contact</a>
+                    <a href="#home" class="modern-nav-link" data-i18n="nav_home">Home</a>
+                    <a href="#about" class="modern-nav-link" data-i18n="nav_about">About</a>
+                    <a href="#causes" class="modern-nav-link" data-i18n="nav_causes">Causes</a>
+                    <a href="#events" class="modern-nav-link" data-i18n="nav_events">Events</a>
+                    <a href="#testimonials" class="modern-nav-link" data-i18n="nav_testimonials">Testimonials</a>
+                    <a href="#gallery" class="modern-nav-link" data-i18n="nav_gallery">Gallery</a>
+                    <a href="#volunteer" class="modern-nav-link" data-i18n="nav_volunteer">Volunteer</a>
+                    <a href="#contact" class="modern-nav-link" data-i18n="nav_contact">Contact</a>
+
+                    <!-- Language switcher -->
+                    <div class="relative">
+                        <button id="language-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 text-deep-green font-semibold hover:shadow transition" aria-haspopup="true" aria-expanded="false">
+                            <span data-i18n="language_label">Language</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="language-menu" class="hidden absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                            <button class="w-full text-left px-4 py-2 hover:bg-emerald-50" data-lang="kn">Kannada</button>
+                            <button class="w-full text-left px-4 py-2 hover:bg-emerald-50" data-lang="en">English</button>
+                        </div>
+                    </div>
+
                     <a href="#donate" class="relative ml-2 px-6 py-2.5 bg-gradient-to-r from-warm-orange via-coral to-sunset text-white font-bold rounded-full shadow-lg shadow-warm-orange/30 hover:shadow-xl hover:shadow-warm-orange/40 transition-all duration-300 hover:scale-105 group overflow-hidden">
                         <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
                         <span class="relative flex items-center gap-2">
                             <span class="donate-btn-icon text-lg">💝</span>
-                            <span>Donate</span>
+                            <span data-i18n="nav_donate">Donate</span>
                         </span>
                     </a>
 
@@ -90,39 +103,39 @@
             <div class="px-4 pt-4 pb-6 space-y-1">
                 <a href="#home" class="modern-mobile-link">
                     <span class="mobile-link-icon">🏠</span>
-                    <span>Home</span>
+                    <span data-i18n="nav_home">Home</span>
                 </a>
                 <a href="#about" class="modern-mobile-link">
                     <span class="mobile-link-icon">ℹ️</span>
-                    <span>About</span>
+                    <span data-i18n="nav_about">About</span>
                 </a>
                 <a href="#causes" class="modern-mobile-link">
                     <span class="mobile-link-icon">🎯</span>
-                    <span>Causes</span>
+                    <span data-i18n="nav_causes">Causes</span>
                 </a>
                 <a href="#events" class="modern-mobile-link">
                     <span class="mobile-link-icon">📅</span>
-                    <span>Events</span>
+                    <span data-i18n="nav_events">Events</span>
                 </a>
                 <a href="#testimonials" class="modern-mobile-link">
                     <span class="mobile-link-icon">💬</span>
-                    <span>Testimonials</span>
+                    <span data-i18n="nav_testimonials">Testimonials</span>
                 </a>
                 <a href="#gallery" class="modern-mobile-link">
                     <span class="mobile-link-icon">📸</span>
-                    <span>Gallery</span>
+                    <span data-i18n="nav_gallery">Gallery</span>
                 </a>
                 <a href="#volunteer" class="modern-mobile-link">
                     <span class="mobile-link-icon">🤝</span>
-                    <span>Volunteer</span>
+                    <span data-i18n="nav_volunteer">Volunteer</span>
                 </a>
                 <a href="#contact" class="modern-mobile-link">
                     <span class="mobile-link-icon">📞</span>
-                    <span>Contact</span>
+                    <span data-i18n="nav_contact">Contact</span>
                 </a>
                 <a href="#donate" class="modern-mobile-donate">
                     <span class="mobile-link-icon">💝</span>
-                    <span>Donate Now</span>
+                    <span data-i18n="nav_donate">Donate Now</span>
                 </a>
 
             </div>
@@ -143,11 +156,11 @@
                 <div class="inline-block mb-4 sm:mb-6 px-4 sm:px-6 py-1.5 sm:py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
                     <p class="text-white/90 font-semibold text-xs sm:text-sm">✨ Transform Lives Through Kindness</p>
                 </div>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-poppins font-black text-white mb-4 sm:mb-6 leading-tight px-2">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-poppins font-black text-white mb-4 sm:mb-6 leading-tight px-2" data-i18n="hero_title">
                     Lend Your Heart To<br class="hidden sm:block">
                     <span class="bg-gradient-to-r from-sunset via-coral to-warm-orange bg-clip-text text-transparent drop-shadow-lg">Change A Child's Story</span>
                 </h1>
-                <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-white/95 mb-8 sm:mb-12 font-inter font-light max-w-3xl mx-auto leading-relaxed px-2">
+                <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-white/95 mb-8 sm:mb-12 font-inter font-light max-w-3xl mx-auto leading-relaxed px-2" data-i18n="hero_subtext">
                     Join our mission to bring hope and help to those in need. Every act of kindness creates ripples of change.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center px-4">
@@ -396,139 +409,116 @@
                 </p>
             </div>
             
-            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 max-w-5xl mx-auto">
-                <!-- Quick UPI Donation Section -->
-                <div class="fade-in-section flex">
-                    <div class="bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/20 shadow-2xl w-full flex flex-col">
-                        <h3 class="text-lg sm:text-xl font-poppins font-bold text-white mb-4 sm:mb-5 text-center">Quick UPI Donation</h3>
+            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 max-w-6xl mx-auto">
+                <!-- UPI QR Code Section -->
+                <div class="fade-in-section">
+                    <div class="bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl">
+                        <div class="text-center mb-6">
+                            <h3 class="text-xl sm:text-2xl font-poppins font-bold text-white mb-2">UPI Payment</h3>
+                            <p class="text-white/80 text-sm">Scan QR code or use UPI ID for instant donation</p>
+                        </div>
                         
                         <!-- QR Code Display -->
-                        <div class="bg-white rounded-xl p-4 sm:p-6 mb-4 sm:mb-5 text-center flex-shrink-0">
-                            <div id="qr-code-container" class="w-full max-w-xs mx-auto cursor-pointer hover:scale-105 transition-all duration-300 group" title="Scan QR code to donate">
-                                <img src="qrcode/1.jpg" alt="UPI Payment QR Code for Samsakar Trust" class="w-full h-auto object-contain rounded-lg shadow-lg group-hover:shadow-xl transition-shadow duration-300">
-                            </div>
-                        </div>
-                        
-                        <!-- Payment Apps -->
-                        <div class="text-center mb-4 sm:mb-5 flex-shrink-0">
-                            <p class="text-sm font-semibold text-white mb-2">Click to open in your UPI app</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button class="payment-app-btn px-2.5 py-1.5 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30 hover:bg-white/40 transition-all duration-300 hover:scale-105" data-app="upi">
-                                    <span class="flex items-center justify-center gap-1">
-                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
-                                        UPI
-                                    </span>
-                                </button>
-                                <button class="payment-app-btn px-2.5 py-1.5 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30 hover:bg-white/40 transition-all duration-300 hover:scale-105" data-app="paytm">
-                                    <span class="flex items-center justify-center gap-1">
-                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
-                                        PayTM
-                                    </span>
-                                </button>
-                                <button class="payment-app-btn px-2.5 py-1.5 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30 hover:bg-white/40 transition-all duration-300 hover:scale-105" data-app="googlepay">
-                                    <span class="flex items-center justify-center gap-1">
-                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
-                                        Google Pay
-                                    </span>
-                                </button>
-                                <button class="payment-app-btn px-2.5 py-1.5 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30 hover:bg-white/40 transition-all duration-300 hover:scale-105" data-app="phonepe">
-                                    <span class="flex items-center justify-center gap-1">
-                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
-                                        PhonePe
-                                    </span>
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <!-- Spacer for equal height -->
-                        <div class="flex-grow"></div>
-                        
-                        <!-- Security Notice -->
-                        <div class="bg-gradient-to-r from-emerald/20 to-mint/20 backdrop-blur-sm rounded-xl p-3 border border-emerald/30 mt-auto">
-                            <div class="flex items-start gap-2.5">
-                                <div class="w-6 h-6 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        <div class="bg-white rounded-xl p-6 text-center mb-6">
+                            <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-4 bg-gray-100 rounded-lg flex items-center justify-center border-2 border-gray-200">
+                                <div class="text-center text-gray-600">
+                                    <svg class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h2m-6 0v4m0 0h-2m2 0h2m-8-4V8H4m16 4h2m-6 0v4m0 0h-2m2 0h2"></path>
                                     </svg>
+                                    <p class="text-sm font-semibold">QR Code</p>
+                                    <p class="text-xs text-gray-500">Scan with any UPI app</p>
                                 </div>
-                                <div>
-                                    <h4 class="font-bold text-xs sm:text-sm text-white mb-1">100% Secure & Tax Deductible</h4>
-                                    <p class="text-white/90 text-xs leading-relaxed">All transactions are encrypted and secure. Donations are eligible for 80G tax benefits.</p>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <h4 class="font-bold text-gray-800 text-lg">SAMSAKAR TRUST</h4>
+                                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                                    <p class="text-sm font-semibold text-gray-700 mb-2">UPI ID:</p>
+                                    <p class="text-base font-mono text-deep-green bg-white px-3 py-2 rounded border select-all">samsakartrust@paytm</p>
+                                    <p class="text-xs text-gray-500 mt-2">Copy this UPI ID for manual payment</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Popular UPI Apps -->
+                        <div class="text-center">
+                            <p class="text-sm font-semibold text-white mb-3">Compatible with all UPI apps</p>
+                            <div class="flex justify-center gap-3 flex-wrap">
+                                <div class="px-3 py-2 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30">
+                                    PayTM
+                                </div>
+                                <div class="px-3 py-2 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30">
+                                    Google Pay
+                                </div>
+                                <div class="px-3 py-2 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30">
+                                    PhonePe
+                                </div>
+                                <div class="px-3 py-2 bg-white/20 backdrop-blur-sm rounded-lg text-xs font-semibold text-white border border-white/30">
+                                    BHIM UPI
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Choose Amount & Bank Transfer Section -->
-                <div class="fade-in-section flex">
-                    <div class="bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/20 shadow-2xl w-full flex flex-col">
-                        <h3 class="text-lg sm:text-xl font-poppins font-bold text-white mb-4 sm:mb-5 text-center">Choose Amount</h3>
-
-                        <!-- Preset Amounts -->
-                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-4 sm:mb-5 flex-shrink-0">
-                            <button class="donation-amount-btn bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 rounded-xl py-3 px-3 text-white font-bold text-sm sm:text-base transition-all duration-300 hover:scale-105 hover:shadow-lg" data-amount="500">
-                                ₹500
-                            </button>
-                            <button class="donation-amount-btn bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 rounded-xl py-3 px-3 text-white font-bold text-sm sm:text-base transition-all duration-300 hover:scale-105 hover:shadow-lg" data-amount="1000">
-                                ₹1,000
-                            </button>
-                            <button class="donation-amount-btn bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 rounded-xl py-3 px-3 text-white font-bold text-sm sm:text-base transition-all duration-300 hover:scale-105 hover:shadow-lg" data-amount="5000">
-                                ₹5,000
-                            </button>
-                            <button class="donation-amount-btn bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 rounded-xl py-3 px-3 text-white font-bold text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg" data-amount="custom">
-                                Custom
-                            </button>
+                <!-- Bank Transfer Details Section -->
+                <div class="fade-in-section">
+                    <div class="bg-white/10 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl">
+                        <div class="text-center mb-6">
+                            <h3 class="text-xl sm:text-2xl font-poppins font-bold text-white mb-2">Bank Transfer</h3>
+                            <p class="text-white/80 text-sm">Direct bank transfer for larger donations</p>
                         </div>
-
-                        <!-- Custom Amount Input -->
-                        <div id="custom-amount-wrapper" class="hidden mb-4 sm:mb-5 flex-shrink-0">
-                            <input type="number" id="custom-amount" placeholder="Enter custom amount" class="w-full px-3 py-2.5 rounded-xl text-deep-green font-bold text-sm sm:text-base focus:outline-none focus:ring-4 focus:ring-warm-orange/50 transition-all border-2 border-transparent focus:border-warm-orange">
-                        </div>
-
-                        <!-- Selected Amount Display -->
-                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 mb-3 sm:mb-4 border border-white/20 flex-shrink-0">
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-semibold text-white">Selected Amount:</span>
-                                <span class="text-lg sm:text-xl font-poppins font-black bg-gradient-to-r from-warm-orange to-coral bg-clip-text text-transparent" id="selected-amount">₹0</span>
-                            </div>
-                        </div>
-
-                        <!-- Bank Transfer Details -->
-                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 mb-4 sm:mb-5 border border-white/20 flex-grow">
-                            <h4 class="text-white font-bold text-xs sm:text-sm mb-2.5 text-center flex items-center justify-center gap-1.5">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        
+                        <!-- Bank Details -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 mb-6">
+                            <h4 class="text-white font-bold text-lg mb-4 text-center flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
                                 </svg>
-                                Bank Transfer Details
+                                Bank Account Details
                             </h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-white/90">
-                                <div class="flex justify-between sm:flex-col sm:items-start">
+                            <div class="space-y-4 text-white/90">
+                                <div class="flex justify-between items-center py-2 border-b border-white/10">
                                     <span class="font-semibold">Account Name:</span>
-                                    <span class="sm:mt-0.5">Samsakar Trust</span>
+                                    <span class="text-right font-mono">Samsakar Trust</span>
                                 </div>
-                                <div class="flex justify-between sm:flex-col sm:items-start">
+                                <div class="flex justify-between items-center py-2 border-b border-white/10">
                                     <span class="font-semibold">Account Number:</span>
-                                    <span class="sm:mt-0.5">50200059634192</span>
+                                    <span class="text-right font-mono select-all">50200059634192</span>
                                 </div>
-                                <div class="flex justify-between sm:flex-col sm:items-start">
+                                <div class="flex justify-between items-center py-2 border-b border-white/10">
                                     <span class="font-semibold">IFSC Code:</span>
-                                    <span class="sm:mt-0.5">HDFC0001039</span>
+                                    <span class="text-right font-mono select-all">HDFC0001039</span>
                                 </div>
-                                <div class="flex justify-between sm:flex-col sm:items-start">
+                                <div class="flex justify-between items-center py-2 border-b border-white/10">
+                                    <span class="font-semibold">Bank:</span>
+                                    <span class="text-right">HDFC Bank</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2">
                                     <span class="font-semibold">Branch:</span>
-                                    <span class="sm:mt-0.5">HDFC Bank</span>
+                                    <span class="text-right">Main Branch</span>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Donate Button -->
-                        <button id="proceed-donate-btn" class="w-full bg-gradient-to-r from-warm-orange via-coral to-sunset hover:from-orange-600 hover:to-red-500 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 hover:scale-[1.02] shadow-2xl shadow-warm-orange/40 hover:shadow-warm-orange/60 text-sm sm:text-base flex items-center justify-center gap-2 mt-auto flex-shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                            </svg>
-                            <span id="donate-btn-text">Open Payment App</span>
-                        </button>
+                        
+                        <!-- Important Notice -->
+                        <div class="bg-gradient-to-r from-emerald/20 to-mint/20 backdrop-blur-sm rounded-xl p-4 border border-emerald/30">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white mb-2">Your donation will be used for:</h4>
+                                    <ul class="text-white/90 text-xs space-y-1 leading-relaxed">
+                                        <li>• Support child education with study materials and learning resources.</li>
+                                        <li>• Provide nutritious food to underprivileged children and families.</li>
+                                        <li>• Empower women through skill training and self-reliance programs.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -568,7 +558,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
-                            <span class="text-sm sm:text-base font-semibold">Mumbai, Maharashtra</span>
+                            <span class="text-sm sm:text-base font-semibold"> Bengaluru</span>
                         </div>
                         <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed flex-grow">
                             Free medical check-ups, consultations, and medicines for the underprivileged community.
@@ -593,7 +583,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
-                            <span class="text-sm sm:text-base font-semibold">Delhi NCR</span>
+                            <span class="text-sm sm:text-base font-semibold">Kalyana Nagar, Bengaluru </span>
                         </div>
                         <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed flex-grow">
                             Help us distribute nutritious meals to over 1000 families in need this holiday season.
@@ -1031,15 +1021,15 @@
                         <form id="volunteer-form" class="space-y-3">
                             <div>
                                 <label for="vol-name" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_name">Name</label>
-                                <input id="vol-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Your full name">
+                                    <input id="vol-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Your full name" data-i18n-placeholder="qf_name_placeholder">
                             </div>
                             <div>
-                                <label for="vol-phone" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_phone">Phone Number</label>
-                                <input id="vol-phone" type="tel" inputmode="numeric" pattern="[0-9]{10,}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="10-digit mobile number">
+                                    <label for="vol-phone" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_phone">Phone Number</label>
+                                    <input id="vol-phone" type="tel" inputmode="numeric" pattern="[0-9]{10,}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="10-digit mobile number" data-i18n-placeholder="qf_phone_placeholder">
                             </div>
                             <div>
-                                <label for="vol-desc" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_description">Description</label>
-                                <textarea id="vol-desc" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Tell us briefly about yourself"></textarea>
+                                    <label for="vol-desc" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_description">Description</label>
+                                    <textarea id="vol-desc" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Tell us briefly about yourself" data-i18n-placeholder="vol_desc_placeholder"></textarea>
                             </div>
                             <button type="submit" class="w-full bg-gradient-to-r from-warm-orange via-coral to-sunset text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.02]" data-i18n="btn_submit">Submit</button>
                             <p id="vol-msg" class="text-sm text-center"></p>
@@ -1223,23 +1213,23 @@
                 </svg>
             </button>
             <div class="text-center mb-4">
-                <h3 class="text-xl sm:text-2xl font-poppins font-bold bg-gradient-to-r from-deep-green to-forest bg-clip-text text-transparent">Join Us</h3>
-                <p class="text-gray-600 text-sm mt-1">Fill your details and we’ll reach out.</p>
+                <h3 class="text-xl sm:text-2xl font-poppins font-bold bg-gradient-to-r from-deep-green to-forest bg-clip-text text-transparent" data-i18n="qf_title">Join Us</h3>
+                <p class="text-gray-600 text-sm mt-1" data-i18n="qf_subtext">Fill your details and we’ll reach out.</p>
             </div>
             <form id="quick-form" class="space-y-3">
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">Name</label>
-                    <input id="qf-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Your full name">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="qf_name_label">Name</label>
+                    <input id="qf-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="Your full name" data-i18n-placeholder="qf_name_placeholder">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
-                    <input id="qf-phone" type="tel" inputmode="numeric" pattern="[0-9]{10,}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="10-digit mobile number">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="qf_phone_label">Phone Number</label>
+                    <input id="qf-phone" type="tel" inputmode="numeric" pattern="[0-9]{10,}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-4 focus:ring-emerald/30" placeholder="10-digit mobile number" data-i18n-placeholder="qf_phone_placeholder">
                 </div>
                 <input id="qf-source" type="hidden" value="general">
-                <button id="qf-submit" type="submit" class="w-full bg-gradient-to-r from-warm-orange via-coral to-sunset text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.02]">
+                <button id="qf-submit" type="submit" class="w-full bg-gradient-to-r from-warm-orange via-coral to-sunset text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.02]" data-i18n="qf_submit">
                     Submit
                 </button>
-                <p id="qf-note" class="text-[11px] text-gray-500 text-center">Data is stored securely for admin review.</p>
+                <p id="qf-note" class="text-[11px] text-gray-500 text-center" data-i18n="qf_note">Data is stored securely for admin review.</p>
             </form>
         </div>
     </div>

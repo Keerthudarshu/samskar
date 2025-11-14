@@ -95,11 +95,23 @@ body {
 }
 
 .modern-mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none; /* default hidden; toggled via .hidden class or JS */
     max-height: 0;
     overflow: hidden;
     background: linear-gradient(180deg, #ffffff 0%, #FFF8F0 100%);
-    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: max-height 0.36s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
     border-top: 1px solid transparent;
+    z-index: 45;
+    padding: 0.5rem 0.75rem;
+}
+
+.modern-mobile-menu:not(.hidden) {
+    display: block;
+    opacity: 1;
 }
 
 .modern-mobile-menu.active {
@@ -808,6 +820,42 @@ img {
 .testimonial-video-card:hover .play-button {
     transform: scale(1.1);
 }
+
+/* Success Modal Animations */
+.animate-bounce-in {
+    animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Smooth translation fade */
+.i18n-transition {
+    transition: opacity 260ms ease-in-out, transform 260ms ease-in-out;
+}
+
+/* Language dropdown small styles */
+#language-menu button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#language-menu button:focus { outline: none; }
 
 /* Responsive Gallery */
 @media (max-width: 640px) {
