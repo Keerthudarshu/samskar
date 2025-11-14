@@ -123,11 +123,171 @@ document.addEventListener('DOMContentLoaded', function() {
         yearsObserver.observe(yearsCounter);
     }
     
+    // Enhanced UPI Donation System (replaces old donation functionality)
+    const UPI_ID = 'samsakartrust@paytm';
+    const UPI_NAME = 'Samsakar Trust';
+    let selectedDonationAmount = 0;
+
+    // Update selected amount display and generate UPI link
+    function updateDonationAmount(amount) {
+        selectedDonationAmount = amount;
+        const selectedAmountDisplay = document.getElementById('selected-amount');
+        if (selectedAmountDisplay) {
+            selectedAmountDisplay.textContent = `₹${amount.toLocaleString('en-IN')}`;
+        }
+        updateDonateButtonText();
+    }
+
+    // Update donate button text based on selected amount
+    function updateDonateButtonText() {
+        const donateBtnText = document.getElementById('donate-btn-text');
+        if (donateBtnText) {
+            if (selectedDonationAmount > 0) {
+                donateBtnText.textContent = `Donate ₹${selectedDonationAmount.toLocaleString('en-IN')}`;
+            } else {
+                donateBtnText.textContent = 'Open Payment App';
+            }
+        }
+    }
+
+    // Generate UPI payment link with amount
+    function generateUPILink(amount = 0) {
+        const baseURL = 'upi://pay';
+        const params = new URLSearchParams({
+            pa: UPI_ID,  // Payee address (UPI ID)
+            pn: UPI_NAME, // Payee name
+            cu: 'INR'     // Currency
+        });
+        
+        if (amount > 0) {
+            params.append('am', amount.toString()); // Amount
+            params.append('tn', `Donation to ${UPI_NAME} - Rs.${amount}`); // Transaction note
+        } else {
+            params.append('tn', `Donation to ${UPI_NAME}`); // Transaction note without amount
+        }
+        
+        return `${baseURL}?${params.toString()}`;
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+        // Remove existing toasts
+        const existingToasts = document.querySelectorAll('.donation-toast');
+        existingToasts.forEach(toast => toast.remove());
+
+        const toast = document.createElement('div');
+        toast.className = `donation-toast fixed top-20 right-4 z-50 px-6 py-3 rounded-xl text-white shadow-2xl transform transition-all duration-500 ease-out`;
+        
+        if (type === 'success') {
+            toast.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        } else if (type === 'error') {
+            toast.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+        } else {
+            toast.style.background = 'linear-gradient(135deg, #3b82f6, #2563eb)';
+        }
+        
+        toast.innerHTML = `
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span class="font-semibold">${message}</span>
+            </div>
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // Animate in
+        setTimeout(() => {
+            toast.style.transform = 'translateX(0) scale(1)';
+            toast.style.opacity = '1';
+        }, 10);
+        
+        // Auto remove after 4 seconds
+        setTimeout(() => {
+            toast.style.transform = 'translateX(100%) scale(0.8)';
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    // Copy UPI ID to clipboard
+    async function copyUPIID() {
+        try {
+            await navigator.clipboard.writeText(UPI_ID);
+            showToast('UPI ID copied to clipboard!');
+        } catch (err) {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = UPI_ID;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('UPI ID copied to clipboard!');
+            } catch (e) {
+                showToast('Copy failed. Please copy manually: ' + UPI_ID, 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+    }
+
+    // Try to open UPI app
+    function openUPIApp(app = 'generic') {
+        const upiLink = generateUPILink(selectedDonationAmount);
+        
+        // Show loading state
+        const donateBtnText = document.getElementById('donate-btn-text');
+        const originalText = donateBtnText ? donateBtnText.textContent : '';
+        if (donateBtnText) {
+            donateBtnText.textContent = 'Opening app...';
+        }
+        
+        // App-specific deep links
+        const appLinks = {
+            paytm: `paytmmp://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR${selectedDonationAmount > 0 ? '&am=' + selectedDonationAmount : ''}`,
+            googlepay: `tez://upi/pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR${selectedDonationAmount > 0 ? '&am=' + selectedDonationAmount : ''}`,
+            phonepe: `phonepe://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR${selectedDonationAmount > 0 ? '&am=' + selectedDonationAmount : ''}`,
+            generic: upiLink
+        };
+        
+        const linkToOpen = appLinks[app] || appLinks.generic;
+        
+        // Try to open the app
+        try {
+            // Create a temporary link and click it
+            const tempLink = document.createElement('a');
+            tempLink.href = linkToOpen;
+            tempLink.target = '_blank';
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink);
+            
+            showToast(`Opening ${app === 'generic' ? 'UPI app' : app}...`);
+            
+            // Fallback: if app doesn't open, copy UPI ID
+            setTimeout(() => {
+                copyUPIID();
+                showToast('If app didn\'t open, UPI ID is copied to clipboard');
+            }, 2000);
+            
+        } catch (error) {
+            showToast('Unable to open app. UPI ID copied to clipboard!', 'error');
+            copyUPIID();
+        }
+        
+        // Restore button text
+        setTimeout(() => {
+            if (donateBtnText) {
+                donateBtnText.textContent = originalText;
+            }
+        }, 2000);
+    }
+
+    // Event Listeners for donation functionality
     const donationBtns = document.querySelectorAll('.donation-amount-btn');
     const customAmountWrapper = document.getElementById('custom-amount-wrapper');
     const customAmountInput = document.getElementById('custom-amount');
-    const selectedAmountDisplay = document.getElementById('selected-amount');
-    let selectedAmount = 0;
     
     donationBtns.forEach(btn => {
         btn.addEventListener('click', function() {
@@ -137,20 +297,53 @@ document.addEventListener('DOMContentLoaded', function() {
             const amount = this.getAttribute('data-amount');
             
             if (amount === 'custom') {
-                customAmountWrapper.classList.remove('hidden');
-                customAmountInput.focus();
+                customAmountWrapper?.classList.remove('hidden');
+                customAmountInput?.focus();
+                updateDonationAmount(0); // Reset amount for custom input
             } else {
-                customAmountWrapper.classList.add('hidden');
-                selectedAmount = parseInt(amount);
-                selectedAmountDisplay.textContent = `₹${selectedAmount.toLocaleString('en-IN')}`;
+                customAmountWrapper?.classList.add('hidden');
+                updateDonationAmount(parseInt(amount));
             }
         });
     });
-    
-    customAmountInput.addEventListener('input', function() {
-        selectedAmount = parseInt(this.value) || 0;
-        selectedAmountDisplay.textContent = `₹${selectedAmount.toLocaleString('en-IN')}`;
+
+    // Custom amount input
+    if (customAmountInput) {
+        customAmountInput.addEventListener('input', function() {
+            const amount = parseInt(this.value) || 0;
+            updateDonationAmount(amount);
+        });
+    }
+
+    // UPI ID click to copy
+    const upiIdElement = document.getElementById('upi-id');
+    if (upiIdElement) {
+        upiIdElement.addEventListener('click', copyUPIID);
+    }
+
+    // QR code container click
+    const qrCodeContainer = document.getElementById('qr-code-container');
+    if (qrCodeContainer) {
+        qrCodeContainer.addEventListener('click', () => openUPIApp());
+    }
+
+    // Payment app buttons
+    const paymentAppBtns = document.querySelectorAll('.payment-app-btn');
+    paymentAppBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const app = this.getAttribute('data-app');
+            openUPIApp(app);
+        });
     });
+
+    // Main donate button
+    const proceedDonateBtn = document.getElementById('proceed-donate-btn');
+    if (proceedDonateBtn) {
+        proceedDonateBtn.addEventListener('click', () => openUPIApp());
+    }
+
+    // Initialize
+    updateDonateButtonText();
     
     // Volunteer form handler
     const volunteerForm = document.getElementById('volunteer-form');
@@ -998,22 +1191,6 @@ document.addEventListener('DOMContentLoaded', function() {
         galleryLightboxBackdrop.addEventListener('click', closeGalleryLightbox);
     }
     
-    // Donate Button - Scroll to QR Scanner
-    const proceedDonateBtn = document.getElementById('proceed-donate-btn');
-    if (proceedDonateBtn) {
-        proceedDonateBtn.addEventListener('click', function() {
-            const qrSection = document.getElementById('qr-scanner-section');
-            if (qrSection) {
-                qrSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                // Add a highlight animation
-                qrSection.style.animation = 'pulse 2s ease-in-out';
-                setTimeout(() => {
-                    qrSection.style.animation = '';
-                }, 2000);
-            }
-        });
-    }
-    
     // Image Upload Functionality
     const uploadModal = document.getElementById('upload-modal');
     const uploadBtn = document.getElementById('upload-btn');
@@ -1167,50 +1344,70 @@ document.addEventListener('DOMContentLoaded', function() {
             const category = document.getElementById('image-category').value;
             const description = document.getElementById('image-description').value;
             
+            // Create organized file paths based on category
+            const getImagePath = (fileName, category) => {
+                if (section === 'gallery') {
+                    return `gallery/${category}/${fileName}`;
+                }
+                return `uploaded_images/${fileName}`;
+            };
+            
             // Process each file
             selectedFiles.forEach((file, index) => {
                 if (file.type.startsWith('image/')) {
                     const reader = new FileReader();
                     reader.onload = function(e) {
+                        const imagePath = getImagePath(file.name, category);
+                        
                         if (section === 'gallery') {
-                            const galleryItem = createGalleryItem(e.target.result, category, description || file.name, 'image');
+                            const galleryItem = createGalleryItem(imagePath, category, description || file.name, 'image', e.target.result);
                             galleryGrid.appendChild(galleryItem);
                         } else if (section === 'testimonials') {
-                            const testimonialItem = createTestimonialItem(e.target.result, description || file.name, 'image');
+                            const testimonialItem = createTestimonialItem(imagePath, description || file.name, 'image');
                             addToTestimonials(testimonialItem);
                         }
-                        saveFileToStorage(e.target.result, section, category, description || file.name, file.name, 'image');
+                        
+                        // Save file info with organized path
+                        saveFileToStorage(imagePath, section, category, description || file.name, file.name, 'image', e.target.result);
+                        
+                        // Create download link for user to save in correct folder
+                        downloadFileToCorrectFolder(e.target.result, imagePath, file.name);
                     };
                     reader.readAsDataURL(file);
                 } else if (file.type.startsWith('video/')) {
                     const videoUrl = URL.createObjectURL(file);
+                    const videoPath = getImagePath(file.name, category);
+                    
                     if (section === 'gallery') {
-                        const galleryItem = createGalleryVideoItem(videoUrl, category, description || file.name);
+                        const galleryItem = createGalleryVideoItem(videoPath, category, description || file.name);
                         galleryGrid.appendChild(galleryItem);
                     } else if (section === 'testimonials') {
-                        const testimonialItem = createTestimonialItem(videoUrl, description || file.name, 'video');
+                        const testimonialItem = createTestimonialItem(videoPath, description || file.name, 'video');
                         addToTestimonials(testimonialItem);
                     }
-                    saveFileToStorage(videoUrl, section, category, description || file.name, file.name, 'video');
+                    saveFileToStorage(videoPath, section, category, description || file.name, file.name, 'video');
                 }
             });
             
-            showToast(`Successfully uploaded ${selectedFiles.length} file(s)!`, 'success');
+            showToast(`Successfully uploaded ${selectedFiles.length} file(s)! Please save the files in the correct folders as indicated.`, 'success');
             closeUploadModal();
         });
     }
     
     // Create gallery item HTML
-    function createGalleryItem(imageSrc, category, description, type) {
+    function createGalleryItem(imageSrc, category, description, type, base64Data = null) {
         const galleryItem = document.createElement('div');
         galleryItem.className = 'gallery-item group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 fade-in-section cursor-pointer gallery-image-item';
         galleryItem.setAttribute('data-category', category);
         galleryItem.setAttribute('data-type', 'image');
         galleryItem.setAttribute('data-src', imageSrc);
         
+        // Use base64 data for display if available, otherwise use the path
+        const displaySrc = base64Data || imageSrc;
+        
         galleryItem.innerHTML = `
             <div class="relative aspect-[4/3] overflow-hidden">
-                <img src="${imageSrc}" alt="${description}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <img src="${displaySrc}" alt="${description}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <div class="absolute bottom-4 left-4 right-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                     <p class="text-white font-bold text-sm sm:text-base">${description}</p>
@@ -1220,7 +1417,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Add click event for lightbox
         galleryItem.addEventListener('click', function() {
-            const src = this.getAttribute('data-src');
+            const src = base64Data || this.getAttribute('data-src');
             if (src) {
                 galleryLightboxContent.innerHTML = `
                     <img src="${src}" alt="Gallery Image" class="w-full h-full object-contain">
@@ -1333,8 +1530,28 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
+    // Function to help users save files in correct folders
+    function downloadFileToCorrectFolder(base64Data, filePath, originalFileName) {
+        // Create a download link with the organized path name
+        const link = document.createElement('a');
+        link.href = base64Data;
+        
+        // Extract just the filename without extension for a clean download name
+        const pathParts = filePath.split('/');
+        const fileName = pathParts[pathParts.length - 1];
+        
+        link.download = fileName;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Show instruction toast
+        showToast(`File downloaded! Please save it to: ${filePath}`, 'info', 5000);
+    }
+    
     // Save file to localStorage
-    function saveFileToStorage(src, section, category, description, fileName, type) {
+    function saveFileToStorage(src, section, category, description, fileName, type, base64Data = null) {
         try {
             const storageKey = section === 'gallery' ? 'gallery_files' : 'testimonial_files';
             const savedFiles = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -1345,6 +1562,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 description: description,
                 fileName: fileName,
                 type: type,
+                base64Data: base64Data,
                 timestamp: new Date().toISOString()
             });
             localStorage.setItem(storageKey, JSON.stringify(savedFiles));
@@ -1360,7 +1578,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const savedGalleryFiles = JSON.parse(localStorage.getItem('gallery_files') || '[]');
             savedGalleryFiles.forEach(file => {
                 if (file.type === 'image') {
-                    const galleryItem = createGalleryItem(file.src, file.category, file.description, 'image');
+                    const galleryItem = createGalleryItem(file.src, file.category, file.description, 'image', file.base64Data);
                     galleryGrid.appendChild(galleryItem);
                 } else if (file.type === 'video') {
                     const galleryItem = createGalleryVideoItem(file.src, file.category, file.description);
