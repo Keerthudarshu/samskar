@@ -9,73 +9,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const navbar = document.getElementById('navbar');
     const scrollTopBtn = document.getElementById('scroll-top');
     
-    // ---------- i18n / translation data & helpers ----------
-    const TRANSLATIONS = {
-        en: {
-            nav_home: 'Home', nav_about: 'About', nav_causes: 'Causes', nav_events: 'Events', nav_testimonials: 'Testimonials', nav_gallery: 'Gallery', nav_volunteer: 'Volunteer', nav_contact: 'Contact', nav_donate: 'Donate', language_label: 'Language',
-            hero_title: 'Lend Your Heart To\nChange A Child\'s Story',
-            hero_subtext: 'Join our mission to bring hope and help to those in need. Every act of kindness creates ripples of change.',
-            qf_title: 'Join Us', qf_subtext: 'Fill your details and we’ll reach out.', qf_name_label: 'Name', qf_name_placeholder: 'Your full name', qf_phone_label: 'Phone Number', qf_phone_placeholder: '10-digit mobile number', qf_submit: 'Submit', qf_note: 'Data is stored securely for admin review.',
-            about_title: 'About Samsakar Trust', causes_title: 'Our Causes', events_title: 'Upcoming Events', testimonials_title: 'Testimonials', gallery_title: 'Women Empowerment Gallery', volunteer_title: 'Join Our Volunteer Family', volunteer_form_title: 'Volunteer Registration Form', label_name: 'Name', label_phone: 'Phone Number', label_description: 'Description', btn_submit: 'Submit', vol_desc_placeholder: 'Tell us briefly about yourself',
-            success_title: 'Information Successfully Submitted!', success_thanks: 'Thank you', success_nextstep: 'Our team will contact you within 24-48 hours', need_assist: 'Need immediate assistance?', contact_phone: 'Call us at +91-XXXX-XXXX', contact_email: 'Email: info@samsakartrust.org', event_registration: 'Event Registration', volunteer_registration: 'Volunteer Registration', general_inquiry: 'General Inquiry'
-        },
-        kn: {
-            nav_home: 'ಮುಖ್ಯಪುಟ', nav_about: 'ನಮ್ಮ ಬಗ್ಗೆ', nav_causes: 'ಕಾರಣಗಳು', nav_events: 'ಕಾರ್ಯಕ್ರಮಗಳು', nav_testimonials: 'ಪ್ರಶಂಸೆಗಳು', nav_gallery: 'ಗ್ಯಾಲರಿ', nav_volunteer: 'ಸ್ವಯಂಸೇವಕ', nav_contact: 'ಸಂಪರ್ಕ', nav_donate: 'ದಾನ ಮಾಡಿ', language_label: 'ಭಾಷೆ',
-            hero_title: 'ಮಕ್ಕಳ ಕಥೆಯನ್ನು ಬದಲಾಯಿಸಲು\nನಿಮ್ಮ ಹೃದಯವನ್ನು ನೀಡಿ',
-            hero_subtext: 'ನಮ್ಮ ಕಾರ್ಯಕ್ಕೆ ಸೇರಿ — ಪ್ರತಿಯೊಂದು ದಯೆಯ ಕ್ರಿಯೆಯೂ ಬದಲಾವಣೆಯನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ.',
-            qf_title: 'ನಮ್ಮೊಂದಿಗೇ ಸೇರಿ', qf_subtext: 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ, ನಾವು ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.', qf_name_label: 'ಹೆಸರು', qf_name_placeholder: 'ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು', qf_phone_label: 'ದೂರವಾಣಿ ಸಂಖ್ಯೆ', qf_phone_placeholder: '10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', qf_submit: 'ಸಲ್ಲಿಸಿ', qf_note: 'ಅಡ್ಮಿನ್ ಪರಿಶೀಲನೆಗಾಗಿ ಡೇಟಾವನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ.',
-            about_title: 'Samsakar Trust ಬಗ್ಗೆ', causes_title: 'ನಮ್ಮ ಕಾರಣಗಳು', events_title: 'ಮುಂದಿನ ಕಾರ್ಯಕ್ರಮಗಳು', testimonials_title: 'ಪ್ರಶಂಸೆಗಳು', gallery_title: 'ಮಹಿಳಾ ಪೌಲಸುತ್ವ ಗ್ಯಾಲರಿ', volunteer_title: 'ನಮ್ಮ ಸ್ವಯಂಸೇವಕರ ಕುಟುಂಬದಲ್ಲಿಗೆ ಸೇರಿ', volunteer_form_title: 'ಸ್ವಯಂಸೇವಕರ ನೋಂದಣಿ ಫಾರ್ಮ್', label_name: 'ಹೆಸರು', label_phone: 'ದೂರವಾಣಿ', label_description: 'ವಿವರಣೆ', btn_submit: 'ಸಲ್ಲಿಸಿ', vol_desc_placeholder: 'ನಿಮ್ಮ ಬಗ್ಗೆ ಸಂಕ್ಷೇಪವಾಗಿ ನಮಗೆ ತಿಳಿಸಿ',
-            success_title: 'ಮಾಹಿತಿ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಯಿತು!', success_thanks: 'ಧನ್ಯವಾದಗಳು', success_nextstep: 'ನಮ್ಮ ತಂಡವು 24-48 ಗಂಟೆಗಳೊಳಗೆ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ', need_assist: 'ತಕ್ಷಣ ಸಹಾಯ ಬೇಕೇ?', contact_phone: 'ಕರೆ ಮಾಡಿ: +91-XXXX-XXXX', contact_email: 'ಇಮೇಲ್: info@samsakartrust.org', event_registration: 'ಇವೆಂಟ್ ನೋಂದಣಿ', volunteer_registration: 'ಸ್ವಯಂಸೇವಕರ ನೋಂದಣಿ', general_inquiry: 'ಸಾಮಾನ್ಯ ವಿಚಾರಣೆ'
-        }
-    };
-
+    // Translator removed: keep storage API and simple language selector behavior
+    const TRANSLATIONS = {};
     function getStoredLang() { return localStorage.getItem('site_lang') || 'en'; }
     function setStoredLang(lang) { localStorage.setItem('site_lang', lang); }
 
-    function applyTranslations(lang) {
-        document.body.classList.add('i18n-transition');
-        // fade-out then update
-        document.body.style.opacity = '0';
-        setTimeout(() => {
-            const dict = TRANSLATIONS[lang] || TRANSLATIONS['en'];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (!el.hasAttribute('data-i18n-default')) {
-                    el.setAttribute('data-i18n-default', el.textContent.trim());
-                }
-                const txt = dict[key] || el.getAttribute('data-i18n-default') || '';
-                el.textContent = txt;
-            });
-
-            // placeholders
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(inp => {
-                const key = inp.getAttribute('data-i18n-placeholder');
-                if (!inp.hasAttribute('data-i18n-placeholder-default')) {
-                    inp.setAttribute('data-i18n-placeholder-default', inp.getAttribute('placeholder') || '');
-                }
-                const ph = dict[key] || inp.getAttribute('data-i18n-placeholder-default') || '';
-                inp.setAttribute('placeholder', ph);
-            });
-
-            // small special-case: hero title may contain linebreaks
-            const hero = document.querySelector('[data-i18n="hero_title"]');
-            if (hero) {
-                const v = dict['hero_title'] || hero.getAttribute('data-i18n-default');
-                const parts = v.split('\n');
-                hero.innerHTML = parts.map((p, i) => i === parts.length - 1 ? `<span class="bg-gradient-to-r from-sunset via-coral to-warm-orange bg-clip-text text-transparent drop-shadow-lg">${p}</span>` : `${p}<br class="hidden sm:block">`).join('');
-            }
-
-            // finished - fade-in
-            document.body.style.opacity = '1';
-            setTimeout(() => document.body.classList.remove('i18n-transition'), 300);
-        }, 160);
-    }
-
-    // wire language UI
+    // wire language UI (store preference only — translation engine removed)
     const languageBtn = document.getElementById('language-btn');
     const languageMenu = document.getElementById('language-menu');
     if (languageBtn) {
         languageBtn.addEventListener('click', () => {
+            if (!languageMenu) return;
             languageMenu.classList.toggle('hidden');
             const exp = languageMenu.classList.contains('hidden') ? 'false' : 'true';
             languageBtn.setAttribute('aria-expanded', exp);
@@ -87,14 +31,11 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!btn) return;
             const lang = btn.getAttribute('data-lang');
             setStoredLang(lang);
-            applyTranslations(lang);
+            // translation removed — just store preference and close menu
             languageMenu.classList.add('hidden');
-            languageBtn.setAttribute('aria-expanded','false');
+            if (languageBtn) languageBtn.setAttribute('aria-expanded','false');
         });
     }
-
-    // apply stored language on load
-    setTimeout(() => applyTranslations(getStoredLang()), 60);
     
     mobileMenuBtn.addEventListener('click', function() {
         mobileMenu.classList.toggle('active');
@@ -713,7 +654,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showSuccessModal(userName, source) {
         // Create success modal using translations
         const lang = getStoredLang();
-        const t = TRANSLATIONS[lang] || TRANSLATIONS['en'];
+        const t = (TRANSLATIONS[lang] || TRANSLATIONS['en'] || {});
         const successModal = document.createElement('div');
         successModal.className = 'fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm';
         const eventType = source === 'event' ? (t.event_registration || 'Event Registration') : (t.volunteer_registration || 'Volunteer Registration');
@@ -1202,6 +1143,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 causeModal.classList.remove('hidden');
                 causeModal.classList.add('flex');
                 document.body.style.overflow = 'hidden';
+                // translator removed: no dynamic translation applied
             }
         });
     });
@@ -1585,7 +1527,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     saveFileToStorage(videoPath, section, category, description || file.name, file.name, 'video');
                 }
             });
-            
+            // translator removed: no dynamic translation applied for newly-inserted elements
+
             showToast(`Successfully uploaded ${selectedFiles.length} file(s)! Please save the files in the correct folders as indicated.`, 'success');
             closeUploadModal();
         });
@@ -1789,6 +1732,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const testimonialItem = createTestimonialItem(file.src, file.description, file.type);
                 addToTestimonials(testimonialItem);
             });
+            // translator removed: no dynamic translation applied for loaded files
         } catch (error) {
             console.warn('Could not load saved files:', error);
         }
